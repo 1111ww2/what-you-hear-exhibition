@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>What You Hear</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      font-family: Helvetica, sans-serif;
+    }
+
+    .container {
+      width: 1500px;
+      margin: 0 auto;
+      height: 100vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .poster {
+      width: 450px;
+      height: 634.5px;
+      box-shadow: 0 0 30px white;
+    }
+
+    .a3-wrapper {
+      width: 450px;
+      height: 634.5px;
+      background: white;
+      box-shadow: 0 0 40px #00ff88;
+      box-sizing: border-box;
+      padding: 30px;
+      text-align: center;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      z-index: 2;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      font-style: italic;
+      color: #555;
+      margin-bottom: 18px;
+      z-index: 2;
+    }
+
+    .desc {
+      font-size: 10px;
+      line-height: 1.2em;
+      color: #222;
+      text-align: center;
+      margin-bottom: 10px;
+      white-space: pre-line;
+      z-index: 2;
+    }
+
+    .main-img {
+      width: 360px;
+      height: auto;
+      max-height: 260px;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景音乐与点击音效 -->
+  <audio id="bgmusic" src="music.mp3" autoplay loop></audio>
+  <audio id="click" src="mouseclick.mp3"></audio>
+
+  <!-- 主体三栏布局 -->
+  <div class="container">
+    <img src="https://i.ibb.co/vCNVbjTM/wb.gif" id="poster-left" class="poster" />
+
+    <div class="a3-wrapper">
+      <div class="title">What You Hear</div>
+      <div class="subtitle">Use your eyes to hear—just this once.</div>
+      <div class="desc">
+A visual experimental project focusing on the “incompleteness of sound.”<br>
+Through dynamic poster projection and immersive exhibition design,<br>
+it simulates the compression, distortion, and concealment of sound<br>
+in physical reality.<br><br>
+This project critiques “over-perfection” in digital music,<br>
+highlighting noise, fragmentation, and blur<br>
+as emotional traces and containers of memory.<br><br>
+By translating sonic imperfections<br>
+into visual tremors and waveforms,<br>
+it reawakens our perception of sound—<br>
+inviting reflection on how we truly listen.
+      </div>
+      <img src="https://i.ibb.co/h1rMZQ6S/main.gif" class="main-img" />
+    </div>
+
+    <img src="https://i.ibb.co/jkJs8KRW/gb.gif" id="poster-right" class="poster" />
+  </div>
+
+  <script>
+    const clickSound = document.getElementById("click");
+
+    const leftPoster = document.getElementById("poster-left");
+    const rightPoster = document.getElementById("poster-right");
+
+    const leftImgs = [
+      "https://i.ibb.co/vCNVbjTM/wb.gif",
+      "https://i.ibb.co/CKtzDrtm/bw.gif"
+    ];
+
+    const rightImgs = [
+      "https://i.ibb.co/jkJs8KRW/gb.gif",
+      "https://i.ibb.co/B5VYbvYG/bg.gif"
+    ];
+
+    let leftIndex = 0;
+    let rightIndex = 0;
+
+    setInterval(() => {
+      leftIndex = (leftIndex + 1) % leftImgs.length;
+      rightIndex = (rightIndex + 1) % rightImgs.length;
+
+      leftPoster.src = leftImgs[leftIndex];
+      rightPoster.src = rightImgs[rightIndex];
+
+      clickSound.play();
+    }, 5000);
+  </script>
+
+</body>
+</html>
